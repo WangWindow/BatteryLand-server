@@ -1,0 +1,56 @@
+[project]
+name = "batteryland-server"
+version = "0.1.0"
+description = "Federated learning coordination server for BatteryLand"
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "numpy>=2.3.3,<3",
+    "pydantic>=2.10,<3",
+    "python-multipart>=0.0.20,<1",
+    "safetensors>=0.8,<1",
+    "uvicorn>=0.34,<1",
+]
+
+[project.optional-dependencies]
+torch = ["torch>=2.10,<3"]
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28,<1",
+    "pytest>=8,<10",
+    "ruff>=0.11,<1",
+    "ty>=0.0.90,<0.1",
+]
+
+[project.scripts]
+batteryland-server = "batteryland_server.server.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.12.3,<0.13.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+namespace = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.ty.environment]
+python-version = "3.14"
+extra-paths = ["./src", "./tests"]
+
+[tool.ty.src]
+include = ["src/batteryland_server", "tests"]
+
+[tool.ty.terminal]
+error-on-warning = true
